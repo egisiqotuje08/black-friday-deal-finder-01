@@ -18,14 +18,18 @@ function badge(d) {
 // Short source label for the dense row; the full citation is in the detail sheet.
 const srcShort = (s) => String(s).split(',')[0];
 
-export function boardRow(d, rank) {
+export function boardRow(d, rank, peers) {
   const off = pct(d);
   const saving = d.usual - d.sale;
+  const also = (peers || []).filter((p) => p.store !== d.store);
+  const alsoHtml = also.length
+    ? `<span class="also">also at ${also.map((p) => `${esc(p.store)} ${money(p.sale)}`).join(', ')}</span>`
+    : '';
   return `<article class="row" data-id="${esc(d.id)}">
     <div class="rank">${String(rank).padStart(2, '0')}</div>
     <div class="product">
       <div class="pname">${esc(d.name)}</div>
-      <div class="pmeta"><span class="store">${esc(d.store)}</span><span class="cat">${esc(d.cat)}</span><span class="checked">checked ${esc(timeLabel(d.checked))}</span><span class="checked">source ${esc(srcShort(d.srcName))}</span></div>
+      <div class="pmeta"><span class="store">${esc(d.store)}</span><span class="cat">${esc(d.cat)}</span>${alsoHtml}<span class="checked">checked ${esc(timeLabel(d.checked))}</span><span class="checked">source ${esc(srcShort(d.srcName))}</span></div>
       <div class="verdict">${badge(d)}<span class="why">${esc(d.why)}</span></div>
     </div>
     <div class="numbers">

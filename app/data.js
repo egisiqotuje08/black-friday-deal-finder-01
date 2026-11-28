@@ -36,13 +36,14 @@ export const deals = [
     sale: 149, usual: 249, url: 'https://www.amazon.com/dp/B0FQFB8FMG',
     src: BLOG, srcName: BLOG_NAME, checked: T,
     verdict: 'NEW LOW', why: 'Source calls $149 a "new record-low price" for the AirPods Pro 3.',
-    note: 'All colours at this price.',
+    note: 'List price $249 (CNET priced it at $199, save $50, before this drop); all colours at $149.',
   },
   {
     id: 'airpods-pro-3-walmart', name: 'Apple AirPods Pro 3', brand: 'Apple', store: 'Walmart', cat: 'Audio',
     sale: 149, usual: 249, url: 'https://www.walmart.com/ip/AirPods-Pro-3/17835006350',
     src: BLOG, srcName: BLOG_NAME, checked: T,
     verdict: 'NEW LOW', why: 'Same record-low $149 the source lists at Walmart beside Amazon.',
+    note: 'List price $249; Walmart matches the Amazon record low.',
   },
   {
     id: 'tcl-qm8l-65', name: 'TCL QM8L 65-inch 4K QLED Google TV', brand: 'TCL', store: 'Amazon', cat: 'TV',

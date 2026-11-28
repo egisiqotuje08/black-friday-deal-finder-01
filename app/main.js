@@ -40,7 +40,8 @@ function paintControls() {
 function paintResults() {
   const list = select(deals, state);
   const shownStores = new Set(list.map((d) => d.store)).size;
-  app.innerHTML = board(list.map((d, i) => boardRow(d, i + 1)).join(''), list.length, shownStores, checked, state.query);
+  const rows = list.map((d, i) => boardRow(d, i + 1, deals.filter((p) => p.name === d.name && p.id !== d.id)));
+  app.innerHTML = board(rows.join(''), list.length, shownStores, checked, state.query);
   app.querySelectorAll('button.detail').forEach((b) => b.addEventListener('click', () => {
     location.hash = `#/deal/${b.dataset.id}`;
   }));

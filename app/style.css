@@ -39,6 +39,7 @@ h1 { margin: 0; font: 800 25px/1 ui-sans-serif, system-ui, sans-serif; letter-sp
 .pname { font-weight: 700; font-size: 14px; line-height: 1.15; }
 .pmeta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; color: var(--dim); font-size: 10px; line-height: 1.25; }
 .store { color: var(--amber); font-weight: 700; }
+.also { color: var(--new); }
 .cat { border-left: 1px solid var(--line); padding-left: 12px; }
 .verdict { display: flex; align-items: baseline; gap: 7px; margin-top: 2px; min-width: 0; }
 .v { flex: none; padding: 2px 5px; border-radius: 2px; font: 700 9px/1.3 ui-monospace, monospace; letter-spacing: .05em; }
@@ -82,10 +83,10 @@ h1 { margin: 0; font: 800 25px/1 ui-sans-serif, system-ui, sans-serif; letter-sp
 .bigcta { display: block; text-align: center; background: var(--amber); color: #17130a; padding: 14px; font-weight: 800; text-decoration: none; border-radius: 3px; margin-top: 20px; }
 .minitext { color: var(--dim); font-size: 11px; }
 @media (max-width: 860px) {
-  .controls { grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px; }
+  .controls { grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 12px; position: relative; }
   .searchbox { grid-column: 1 / -1; }
-  .controls button { grid-column: 1 / -1; padding: 7px; }
-  .controls input, .controls select { padding: 7px 8px; }
+  .controls #clear { position: absolute; top: 21px; right: 17px; padding: 5px 7px; background: #0e1820; }
+  .controls input, .controls select { padding: 6px 7px; font-size: 12px; }
   .thead { display: none; }
   .row { grid-template-columns: 22px 1fr 84px; gap: 8px; padding: 9px 8px; align-items: start; }
   .act { grid-column: 2 / 4; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 5px; }
