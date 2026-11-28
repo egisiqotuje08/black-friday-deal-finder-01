@@ -28,7 +28,7 @@ const CHEAPTV_NAME = 'CNET best cheap TV deals, updated 25 Nov 2026';
 const TVPAGE = 'https://www.cnet.com/deals/best-tv-deals/';
 const TVPAGE_NAME = 'CNET best TV deals, updated 25 Nov 2026';
 
-const T = '2026-11-28T20:05:00+07:00';
+const T = '2026-11-28T18:50:00+07:00';
 
 export const deals = [
   {
