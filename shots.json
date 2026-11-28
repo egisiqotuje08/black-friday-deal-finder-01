@@ -1,0 +1,6 @@
+[
+  { "file": "1-board.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-filtered.jpg", "path": "#/", "filter": { "store": "Amazon", "minOff": 40 }, "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } },
+  { "file": "4-proof.jpg", "path": "#/deal/tcl-qm8l-65", "viewport": { "width": 1280, "height": 800 } }
+]
