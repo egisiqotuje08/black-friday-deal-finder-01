@@ -1,26 +1,37 @@
-// Search, filters, sorting and the deal-score calculation. Pure functions: this
-// file knows nothing about the DOM, so the same results can be tested anywhere.
+// Search, filters, sorting, the deal score and the board summary. Pure
+// functions over the deal records: no DOM and no clock, so the same options
+// always give the same order.
 
 const money = (n) => `$${n.toLocaleString('en-US')}`;
 
+// One decimal place, rounded once, so the printed discount is exactly
+// (usual - sale) / usual at the precision the site shows.
 function pct(d) {
   return Math.round(((d.usual - d.sale) / d.usual) * 1000) / 10;
 }
 
 const VERDICT_POINTS = { 'NEW LOW': 30, 'STRONG DEAL': 20, ROUTINE: 0, INFLATED: -15 };
 
+// Big discounts and big dollar savings rank first; the verdict adjusts for
+// whether the cut is real, so an inflated 60% can sit below an honest 45%.
 function score(d) {
-  // Discounts and savings dominate; the verdict adjusts for whether the cut is
-  // real. Same-product comparisons are shown separately in the detail view.
   return pct(d) * 0.55 + Math.log10(1 + (d.usual - d.sale)) * 8 + (VERDICT_POINTS[d.verdict] ?? 0);
 }
 
+const tie = (a, b) => a.id.localeCompare(b.id);
+
+const COMPARATORS = {
+  score: (a, b) => score(b) - score(a) || tie(a, b),
+  discount: (a, b) => pct(b) - pct(a) || tie(a, b),
+  price: (a, b) => a.sale - b.sale || tie(a, b),
+  savings: (a, b) => (b.usual - b.sale) - (a.usual - a.sale) || tie(a, b),
+};
+
 function select(deals, opts) {
-  const q = (opts.query || '').trim().toLowerCase();
+  const terms = (opts.query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const store = opts.store || '';
   const category = opts.category || '';
   const minOff = Number(opts.minOff || 0);
-  const terms = q.split(/\s+/).filter(Boolean);
   const found = deals.filter((d) => {
     if (store && d.store !== store) return false;
     if (category && d.cat !== category) return false;
@@ -28,14 +39,16 @@ function select(deals, opts) {
     const hay = `${d.name} ${d.brand} ${d.store} ${d.cat}`.toLowerCase();
     return terms.every((t) => hay.includes(t));
   });
-  const by = opts.sort || 'score';
-  const cmp = {
-    score: (a, b) => score(b) - score(a),
-    discount: (a, b) => pct(b) - pct(a),
-    price: (a, b) => a.sale - b.sale,
-    savings: (a, b) => (b.usual - b.sale) - (a.usual - a.sale),
-  }[by] || ((a, b) => score(b) - score(a));
-  return found.sort((a, b) => cmp(a, b) || a.name.localeCompare(b.name));
+  return found.sort(COMPARATORS[opts.sort] || COMPARATORS.score);
 }
 
-export { money, pct, score, select };
+// Header strip numbers for whatever the board is currently showing.
+function summary(list) {
+  return {
+    count: list.length,
+    stores: new Set(list.map((d) => d.store)).size,
+    savings: list.reduce((total, d) => total + (d.usual - d.sale), 0),
+  };
+}
+
+export { money, pct, score, select, summary };

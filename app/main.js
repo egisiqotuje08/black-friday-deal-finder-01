@@ -1,17 +1,19 @@
 // Entry point: wires the controls to the pure selection logic and swaps the
 // board and detail views on hash routes. window.__shotReady lets the screenshot
-// runner know when a view is fully painted.
+// runner know when a view is fully painted. It is a flag, never a timestamp.
 
 import { deals, categories } from './data.js';
-import { select, money } from './filters.js';
+import { select, money, summary } from './filters.js';
 import { board, boardRow, detail } from './views.js';
 
 const app = document.getElementById('app');
 const controls = document.getElementById('controls');
+const headerSummary = document.getElementById('summary');
 const state = { query: '', store: '', category: '', minOff: 0, sort: 'score' };
 
 const stores = [...new Set(deals.map((d) => d.store))].sort();
 const checked = deals.reduce((a, d) => (d.checked > a ? d.checked : a), deals[0].checked);
+const peersOf = (d) => deals.filter((p) => p.name === d.name && p.id !== d.id);
 
 function options(list, current) {
   return list.map((v) => `<option value="${v}"${v === current ? ' selected' : ''}>${v}</option>`).join('');
@@ -39,15 +41,14 @@ function paintControls() {
 
 function paintResults() {
   const list = select(deals, state);
-  const shownStores = new Set(list.map((d) => d.store)).size;
-  const rows = list.map((d, i) => boardRow(d, i + 1, deals.filter((p) => p.name === d.name && p.id !== d.id)));
-  app.innerHTML = board(rows.join(''), list.length, shownStores, checked, state.query);
+  const totals = summary(list);
+  const rows = list.map((d, i) => boardRow(d, i + 1, peersOf(d)));
+  app.innerHTML = board(rows.join(''), totals.count, totals.stores, checked, state.query);
   app.querySelectorAll('button.detail').forEach((b) => b.addEventListener('click', () => {
     location.hash = `#/deal/${b.dataset.id}`;
   }));
-  const total = deals.reduce((s, d) => s + (d.usual - d.sale), 0);
-  document.getElementById('summary').textContent =
-    `${deals.length} checked quotes / ${stores.length} stores / ${money(total)} total savings on the board`;
+  headerSummary.textContent =
+    `${totals.count} checked quotes / ${totals.stores} stores / ${money(totals.savings)} listed savings`;
 }
 
 function paintDetail(id) {

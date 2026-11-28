@@ -1,5 +1,5 @@
 // Deal records only. Every price below was read on 28 Nov 2026 (WIB) from the
-// deals source named in `source`, which states the store, the sale price and the
+// deals source named in `src`, which states the store, the sale price and the
 // usual price, and links this exact store product page. `checked` is the frozen
 // check time; nothing here is computed at build time.
 //
@@ -19,7 +19,7 @@
 //   verdict NEW LOW | STRONG DEAL | ROUTINE | INFLATED
 //   why     one line of evidence for the verdict
 
-export const categories = ['Audio', 'TV', 'Laptop', 'Phone', 'Wearable', 'Kitchen', 'Home', 'Storage'];
+export const categories = ['Audio', 'TV', 'Laptop', 'Phone', 'Wearable', 'Kitchen', 'Storage'];
 
 const BLOG = 'https://www.cnet.com/news-live/black-friday-deals-live-blog-2026-11-27/';
 const BLOG_NAME = 'CNET Black Friday live blog, 27 Nov 2026';
@@ -110,18 +110,6 @@ export const deals = [
     verdict: 'ROUTINE', why: '33% off — a normal seasonal cut for a 65-inch, not a record.',
   },
   {
-    id: 'lg-nu700b-75', name: 'LG 75-inch NU700B 4K smart TV', brand: 'LG', store: 'Best Buy', cat: 'TV',
-    sale: 450, usual: 650, url: 'https://www.bestbuy.com/product/lg-75-class-nu700b-series-led-nano-ai-4k-uhd-smart-webos-tv-2026/JJ8VPZKFYQ/sku/6675539',
-    src: TVPAGE, srcName: TVPAGE_NAME, checked: T,
-    verdict: 'ROUTINE', why: '31% off the $650 list on a 75-inch — a normal seasonal cut at this size.',
-  },
-  {
-    id: 'vizio-v55', name: 'Vizio 55-inch V-Series 4K QLED TV', brand: 'Vizio', store: 'Walmart', cat: 'TV',
-    sale: 228, usual: 298, url: 'https://www.walmart.com/ip/VIZIO-55-Class-Quantum-4K-QLED-HDR-Smart-TV-NEW-M55Q6-L4/3728717486',
-    src: CHEAPTV, srcName: CHEAPTV_NAME, checked: T,
-    verdict: 'ROUTINE', why: '23% off; source calls it "its lowest price yet" but the cut itself is modest.',
-  },
-  {
     id: 'lg-ua75-43', name: 'LG 43-inch UA75 4K smart TV', brand: 'LG', store: 'Walmart', cat: 'TV',
     sale: 228, usual: 258, url: 'https://www.walmart.com/ip/43UA7500ZUA-AUS/14350017890',
     src: CHEAPTV, srcName: CHEAPTV_NAME, checked: T,
@@ -132,12 +120,6 @@ export const deals = [
     sale: 550, usual: 900, url: 'https://www.amazon.com/dp/B0B38KRTV6',
     src: BLOG, srcName: BLOG_NAME, checked: T,
     verdict: 'STRONG DEAL', why: '$350 off the $900 usual price, the deepest cut on a bean-to-cup this week.',
-  },
-  {
-    id: 'sonos-arc', name: 'Sonos Arc soundbar', brand: 'Sonos', store: 'Amazon', cat: 'Audio',
-    sale: 849, usual: 1099, url: 'https://www.amazon.com/dp/B0DFK28LBB',
-    src: BLOG, srcName: BLOG_NAME, checked: T,
-    verdict: 'NEW LOW', why: 'Source: "lowest price of the year" at $849, $250 under the $1,099 usual.',
   },
   {
     id: 'beats-studio-buds-plus', name: 'Beats Studio Buds+ earbuds', brand: 'Beats', store: 'Amazon', cat: 'Audio',
@@ -158,23 +140,10 @@ export const deals = [
     verdict: 'ROUTINE', why: '30% off; KitchenAid runs $280 on this mixer most Novembers.',
   },
   {
-    id: 'beats-solo-4', name: 'Beats Solo 4 on-ear headphones', brand: 'Beats', store: 'Amazon', cat: 'Audio',
-    sale: 80, usual: 200, url: 'https://www.amazon.com/dp/B0GVGRKJKT',
-    src: BLOG, srcName: BLOG_NAME, checked: T,
-    verdict: 'INFLATED', why: 'The "$200 list" is MSRP: the source itself says other colours are $99 all week, so the real saving is about 19%.',
-    note: 'Metallic pink only at $80.',
-  },
-  {
     id: 'anker-p20i', name: 'Anker Soundcore P20i earbuds', brand: 'Anker', store: 'Amazon', cat: 'Audio',
     sale: 20, usual: 40, url: 'https://www.amazon.com/Soundcore-Wireless-Bluetooth-Water-Resistant-Customization/dp/B0BTYCRJSS/',
     src: BLOG, srcName: BLOG_NAME, checked: T,
     verdict: 'STRONG DEAL', why: 'Half off the $40 list on a pair the source has used for a year.',
-  },
-  {
-    id: 'instant-pot-duo-6', name: 'Instant Pot Duo 6-quart pressure cooker', brand: 'Instant Pot', store: 'Amazon', cat: 'Kitchen',
-    sale: 60, usual: 110, url: 'https://www.amazon.com/dp/B0FVSHN3BZ',
-    src: BLOG, srcName: BLOG_NAME, checked: T,
-    verdict: 'STRONG DEAL', why: '45% off the $110 usual price, $10 below the 3-quart model.',
   },
   {
     id: 'fitbit-inspire-3', name: 'Fitbit Inspire 3 fitness tracker', brand: 'Fitbit', store: 'Amazon', cat: 'Wearable',
@@ -183,7 +152,7 @@ export const deals = [
     verdict: 'ROUTINE', why: '31% off; the Inspire 3 has held $69-$79 through most of 2026.',
   },
   {
-    id: 'samsung-9100-pro-4tb', name: 'Samsung 9100 Pro 4TB NVMe SSD', brand: 'Samsung', store: 'Amazon', cat: 'Storage',
+    id: 'samsung-9100-pro-2tb', name: 'Samsung 9100 Pro 2TB NVMe SSD', brand: 'Samsung', store: 'Amazon', cat: 'Storage',
     sale: 350, usual: 680, url: 'https://www.amazon.com/Samsung-Internal-Computing-Workstations-AM/dp/B0DX2DPJZ5',
     src: BLOG, srcName: BLOG_NAME, checked: T,
     verdict: 'STRONG DEAL', why: '$330 off the $680 price, which the source says is already inflated by memory shortages.',

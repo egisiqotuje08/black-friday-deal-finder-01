@@ -9,6 +9,8 @@
 html { background: var(--bg); }
 body { margin: 0; color: var(--ink); font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--amber); }
+.skiplink { position: absolute; left: -9999px; top: 0; background: var(--amber); color: #17130a; padding: 8px 12px; z-index: 9; }
+.skiplink:focus { left: 8px; top: 8px; }
 .masthead { max-width: 1280px; margin: auto; padding: 10px 22px 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--amber); }
 .brand { display: flex; align-items: center; gap: 13px; }
 .mark { width: 32px; height: 32px; display: flex; align-items: flex-end; gap: 4px; }
@@ -80,6 +82,7 @@ h1 { margin: 0; font: 800 25px/1 ui-sans-serif, system-ui, sans-serif; letter-sp
 .evidence h3, .peers h3 { margin: 0 0 8px; font: 700 11px/1 ui-monospace, monospace; color: var(--amber); letter-spacing: .1em; text-transform: uppercase; }
 .evidence p { margin: 5px 0; }
 .peers p { margin: 5px 0; }
+.peernote { color: var(--amber); }
 .bigcta { display: block; text-align: center; background: var(--amber); color: #17130a; padding: 14px; font-weight: 800; text-decoration: none; border-radius: 3px; margin-top: 20px; }
 .minitext { color: var(--dim); font-size: 11px; }
 @media (max-width: 860px) {
